@@ -1,33 +1,67 @@
-PROMPTS GEBRUIKT VOOR DE OPDRACHT PRETPARK
+PROMPTS PRETPARKOPDRACHT
 
 Prompt 1:
-Maak een Python-programma voor een pretpark zonder overerving.
-Het pretpark moet drie soorten tickets kunnen verkopen:
-een dagticket, een jaarpas en een multipass.
+Maak een Python-programma voor een pretpark zonder
+overerving. Het pretpark moet drie soorten tickets
+kunnen verkopen: een dagticket, een jaarpas en
+een multipass.
 
 Prompt 2:
-Zorg ervoor dat een dagticket slechts één keer gebruikt
-kan worden. Met een jaarpas moet een bezoeker onbeperkt
-binnen en buiten kunnen gedurende één jaar.
+Een dagticket mag slechts één keer gebruikt worden.
+Een jaarpas moet onbeperkt toegang geven gedurende
+één jaar. Een multipass heeft een beperkt aantal
+beurten en mag gedeeld worden met vrienden.
 
 Prompt 3:
-Maak een multipass waarmee meerdere personen hetzelfde
-ticket kunnen gebruiken. Elke nieuwe bezoeker kost één
-beurt. Als dezelfde persoon op dezelfde dag opnieuw
-binnenkomt, mag er geen extra beurt afgaan.
+Zorg ervoor dat iemand met een multipass op dezelfde
+dag opnieuw kan binnenkomen zonder een extra beurt
+te gebruiken. Een nieuwe vriend die dezelfde pass
+gebruikt, moet wel een beurt verbruiken.
 
 Prompt 4:
-Zorg ervoor dat het pretpark kan bijhouden hoeveel
-bezoekers er momenteel aanwezig zijn en hoeveel keer
+Het pretpark moet kunnen bijhouden hoeveel bezoekers
+er op elk moment aanwezig zijn en hoeveel keer
 elk ticket gebruikt werd.
 
 Prompt 5:
-Verdeel het Python-programma over twee bestanden:
-pretpark.py voor de klassen en functies en main.py
-voor het uitvoeren en testen van het programma.
+Verdeel het programma over twee Python-bestanden.
+Gebruik pretpark.py voor de klassen en methodes
+en main.py om het programma te testen.
 
 Prompt 6:
-Maak een testprogramma waarin verschillende bezoekers
-binnenkomen, buitengaan en opnieuw binnenkomen.
-Controleer ook hoeveel beurten er nog overblijven
-op een multipass.
+Maak een testprogramma waarin bezoekers binnenkomen,
+buitengaan en opnieuw binnenkomen. Controleer ook
+hoeveel beurten er overblijven op een multipass.
+
+Prompt 7:
+Pas het programma aan volgens hoofdstuk 5.8
+Architecturale ontwerpkeuzes.
+
+5.8.1:
+Declareer alle publieke data members bovenaan
+de klasse met hun type hints.
+
+5.8.2:
+Voeg type hints toe aan alle parameters en
+returnwaarden van methodes.
+
+5.8.3:
+Gebruik | None voor optionele objecten.
+Controleer altijd of een object niet None is
+voordat je de eigenschappen of methodes gebruikt.
+
+Prompt 8:
+Controleer of het programma ook voldoet aan
+hoofdstuk 5.8.4 over zelf- en kruisverwijzingen.
+
+Gebruik correcte type hints en vermijd
+onnodige zelf- en kruisverwijzingen.
+
+Prompt 9:
+Geef de volledige code voor pretpark.py en main.py.
+Zorg ervoor dat het programma werkt zonder overerving
+en voldoet aan alle architecturale afspraken
+van hoofdstuk 5.8.
+
+Prompt 10:
+Def aantal_bezoekers werd niet gevonden deze is toegevoegd aan Pretpark.py

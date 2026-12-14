@@ -2,7 +2,21 @@ from datetime import date, timedelta
 
 
 class Ticket:
-    def __init__(self, nummer, soort, beurten=0, eigenaar=None):
+    nummer: int
+    soort: str
+    beurten: int
+    gebruik: int
+    eigenaar: str | None
+    aankoopdatum: date
+    bezoekers: dict[str, date]
+
+    def __init__(
+        self,
+        nummer: int,
+        soort: str,
+        beurten: int = 0,
+        eigenaar: str | None = None
+    ) -> None:
         self.nummer = nummer
         self.soort = soort
         self.beurten = beurten
@@ -13,12 +27,23 @@ class Ticket:
 
 
 class Pretpark:
-    def __init__(self, naam):
+    naam: str
+    tickets: dict[int, Ticket]
+    aanwezigen: dict[str, int]
+
+    def __init__(self, naam: str) -> None:
         self.naam = naam
         self.tickets = {}
         self.aanwezigen = {}
 
-    def verkoop_ticket(self, nummer, soort, beurten=0, eigenaar=None):
+    def verkoop_ticket(
+        self,
+        nummer: int,
+        soort: str,
+        beurten: int = 0,
+        eigenaar: str | None = None
+    ) -> None:
+
         if nummer in self.tickets:
             print("Dit ticket bestaat al.")
             return
@@ -35,13 +60,18 @@ class Pretpark:
             print("Een jaarpas moet een eigenaar hebben.")
             return
 
-        self.tickets[nummer] = Ticket(
-            nummer, soort, beurten, eigenaar
-        )
+        ticket = Ticket(nummer, soort, beurten, eigenaar)
+        self.tickets[nummer] = ticket
+
         print("Ticket", nummer, "verkocht.")
 
-    def binnenkomen(self, nummer, persoon):
-        if nummer not in self.tickets:
+    def zoek_ticket(self, nummer: int) -> Ticket | None:
+        return self.tickets.get(nummer)
+
+    def binnenkomen(self, nummer: int, persoon: str) -> None:
+        ticket: Ticket | None = self.zoek_ticket(nummer)
+
+        if ticket is None:
             print("Ticket bestaat niet.")
             return
 
@@ -49,7 +79,6 @@ class Pretpark:
             print(persoon, "is al binnen.")
             return
 
-        ticket = self.tickets[nummer]
         vandaag = date.today()
 
         if ticket.soort == "dagticket":
@@ -82,27 +111,31 @@ class Pretpark:
         self.aanwezigen[persoon] = nummer
         print(persoon, "komt binnen.")
 
-    def buitengaan(self, persoon):
+    def buitengaan(self, persoon: str) -> None:
         if persoon in self.aanwezigen:
             del self.aanwezigen[persoon]
             print(persoon, "verlaat het park.")
         else:
             print(persoon, "is niet in het park.")
 
-    def aantal_bezoekers(self):
-        print("Aantal bezoekers:", len(self.aanwezigen))
+    def aantal_bezoekers(self) -> int:
+        aantal = len(self.aanwezigen)
+        print("Aantal bezoekers:", aantal)
+        return aantal
 
-    def ticket_info(self, nummer):
-        if nummer not in self.tickets:
+    def ticket_info(self, nummer: int) -> None:
+        ticket: Ticket | None = self.zoek_ticket(nummer)
+
+        if ticket is None:
             print("Ticket bestaat niet.")
             return
-
-        ticket = self.tickets[nummer]
 
         print("\nTicketnummer:", ticket.nummer)
         print("Soort:", ticket.soort)
         print("Aantal keer gebruikt:", ticket.gebruik)
 
         if ticket.soort == "multipass":
-            print("Resterende beurten:",
-                  ticket.beurten - ticket.gebruik)
+            print(
+                "Resterende beurten:",
+                ticket.beurten - ticket.gebruik
+            )
