@@ -1,0 +1,33 @@
+PROMPTS GEBRUIKT VOOR DE OPDRACHT PRETPARK
+
+Prompt 1:
+Maak een Python-programma voor een pretpark zonder overerving.
+Het pretpark moet drie soorten tickets kunnen verkopen:
+een dagticket, een jaarpas en een multipass.
+
+Prompt 2:
+Zorg ervoor dat een dagticket slechts één keer gebruikt
+kan worden. Met een jaarpas moet een bezoeker onbeperkt
+binnen en buiten kunnen gedurende één jaar.
+
+Prompt 3:
+Maak een multipass waarmee meerdere personen hetzelfde
+ticket kunnen gebruiken. Elke nieuwe bezoeker kost één
+beurt. Als dezelfde persoon op dezelfde dag opnieuw
+binnenkomt, mag er geen extra beurt afgaan.
+
+Prompt 4:
+Zorg ervoor dat het pretpark kan bijhouden hoeveel
+bezoekers er momenteel aanwezig zijn en hoeveel keer
+elk ticket gebruikt werd.
+
+Prompt 5:
+Verdeel het Python-programma over twee bestanden:
+pretpark.py voor de klassen en functies en main.py
+voor het uitvoeren en testen van het programma.
+
+Prompt 6:
+Maak een testprogramma waarin verschillende bezoekers
+binnenkomen, buitengaan en opnieuw binnenkomen.
+Controleer ook hoeveel beurten er nog overblijven
+op een multipass.
