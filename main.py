@@ -1,6 +1,6 @@
 from Pretpark import Pretpark
 
-
+#test voor git
 def main() -> None:
     park = Pretpark("Plopsaland")
 
