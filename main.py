@@ -12,18 +12,12 @@ def main() -> None:
 
     park.verkoop_ticket(1, "dagticket")
     park.verkoop_ticket(2, "jaarpas", eigenaar="Emma")
-    park.verkoop_ticket(3, "multipass", 3)
+    park.verkoop_ticket(3, "multipass")
 
     print("\n--- Ongeldige tickets testen ---")
 
     park.verkoop_ticket(4, "jaarpas", eigenaar="")
     park.verkoop_ticket(5, "jaarpas", eigenaar="   ")
-    park.verkoop_ticket(6, "multipass", 0)
-
-    print("\n--- Dagticket met extra beurten ---")
-
-    park.verkoop_ticket(7, "dagticket", 10)
-    park.ticket_info(7)
 
     print("\n--- Bezoekers komen binnen ---")
 
@@ -59,13 +53,20 @@ def main() -> None:
     print("\n--- Multipass raakt op ---")
 
     park.binnenkomen(3, "Lisa", datum=morgen)
+    park.binnenkomen(3, "Pieter", datum=morgen)
+    park.binnenkomen(3, "Jef", datum=morgen)
+    park.binnenkomen(3, "Jan", datum=morgen)
+    park.binnenkomen(3, "Toon", datum=morgen)
+    park.binnenkomen(3, "Thomas", datum=morgen)
+    park.binnenkomen(3, "Yulan", datum=morgen)
+    park.binnenkomen(3, "Luke", datum=morgen)
 
     # Nu zijn alle 3 beurten gebruikt
     park.ticket_info(3)
 
     print("\n--- Multipass zonder beurten testen ---")
 
-    park.binnenkomen(3, "Pieter", datum=morgen)
+    park.binnenkomen(3, "Paul", datum=morgen)
 
     print("\n--- Jaarpas met verkeerde eigenaar ---")
 
@@ -86,9 +87,9 @@ def main() -> None:
 
     print("\n--- Test bezoekers met dezelfde naam ---")
 
-    park.verkoop_ticket(8, "multipass", 2)
+    park.verkoop_ticket(6, "multipass")
 
-    park.binnenkomen(8, "Tom")
+    park.binnenkomen(6, "Tom")
 
     # Tom gebruikt nu twee verschillende tickets
     park.aantal_bezoekers()

@@ -55,9 +55,8 @@ class Pretpark:
         if soort == "dagticket":
             beurten = 1
 
-        if soort == "multipass" and beurten <= 0:
-            print("Een multipass moet minstens 1 beurt hebben.")
-            return
+        if soort == "multipass":
+            beurten =10
 
         if soort == "jaarpas":
             if eigenaar is None or eigenaar.strip() == "":
@@ -181,7 +180,6 @@ class Pretpark:
             return
 
         for ticket in self.tickets.values():
-
             print("\nTicketnummer:", ticket.nummer)
             print("Soort:", ticket.soort)
             print("Aantal keer gebruikt:", ticket.gebruik)
